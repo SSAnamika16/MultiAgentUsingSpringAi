@@ -1,8 +1,7 @@
 package com.shop.shop_strater.specialists;
 
 
-import com.shop.shop_strater.tools.OrderTools;
-import com.shop.shop_strater.tools.ProductTools;
+import com.shop.shop_strater.shop.ProductTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;

@@ -1,10 +1,8 @@
-package com.shop.shop_strater.data;
+package com.shop.shop_strater.shop;
 
 
-import com.shop.shop_strater.records.Customer;
-import com.shop.shop_strater.records.Order;
-import com.shop.shop_strater.records.Product;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,10 +17,11 @@ public class ShopData {
     );
 
     private final List<Order> orders = List.of(
-            new Order("0-1001", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1002", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1003", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1004", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12))
+            new Order("0-1001", "C-1", "Wireless headphones", 89809, "Shipping", LocalDate.of(2026, 12, 12)),
+            new Order("0-1002", "C-2", "Running Shoes", 898109, "Pending", LocalDate.of(2026, 12, 12)),
+            new Order("0-1003", "C-3", "Coffee Maker", 892809, "Delivered", LocalDate.of(2026, 10, 12)),
+            new Order("0-1004", "C-4", "Yoga Mat", 898019, "Pending", LocalDate.of(2026, 12, 12)),
+            new Order("0-1005", "C-5", "Laptop", 898709, "Pending", LocalDate.of(2026, 12, 12))
     );
 
     private final List<Product> products = List.of(

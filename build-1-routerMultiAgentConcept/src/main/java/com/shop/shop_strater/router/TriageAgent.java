@@ -23,15 +23,18 @@ public class TriageAgent {
 
     private final ChatClient chatClient;
 
-    public TriageAgent(ChatClient chatClient) {
-        this.chatClient = chatClient;
+    public TriageAgent(ChatClient.Builder chatClientBuilder) {
+        this.chatClient = chatClientBuilder.defaultSystem(INSTRUCTIONS).build();
     }
 
     public Triage classify(String message) {
-        chatClient.prompt()
+        Triage triage =    chatClient.prompt()
                 .user(message)
                 .call()
                 .entity(Triage.class);
+
+        log.info("[TriageAgent] working on: {}", message);
+        return triage;
     }
 
 

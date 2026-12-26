@@ -1,7 +1,6 @@
-package com.shop.shop_strater.tools;
+package com.shop.shop_strater.shop;
 
 
-import com.shop.shop_strater.data.ShopData;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;

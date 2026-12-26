@@ -1,4 +1,4 @@
-package com.shop.shop_strater.records;
+package com.shop.shop_strater.shop;
 
 import java.time.LocalDate;
 
