@@ -42,7 +42,6 @@ public class RouterController {
     }
 
 
-    //{{baseUrl}} /api/router/ask?message=where is my order 0-1001?
 
 
 
