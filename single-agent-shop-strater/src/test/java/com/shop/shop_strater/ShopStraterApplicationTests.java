@@ -1,0 +1,13 @@
+package com.shop.shop_strater;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ShopStraterApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
