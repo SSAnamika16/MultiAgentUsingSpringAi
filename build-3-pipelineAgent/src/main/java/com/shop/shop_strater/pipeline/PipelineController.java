@@ -15,10 +15,17 @@ import java.util.Optional;
 public class PipelineController {
 
     private final IntakeAgent intakeAgent;
+    private final ReasonAgent reasonAgent;
+    private final ReplyWriterAgent replyWriterAgent;
+    private final ReturnRules returnRules;
     private final ShopData shopData;
 
-    public PipelineController(IntakeAgent intakeAgent, ShopData shopData) {
+
+    public PipelineController(IntakeAgent intakeAgent, ReasonAgent reasonAgent, ReplyWriterAgent replyWriterAgent, ReturnRules returnRules,ShopData shopData) {
         this.intakeAgent = intakeAgent;
+        this.reasonAgent = reasonAgent;
+        this.replyWriterAgent = replyWriterAgent;
+        this.returnRules = returnRules;
         this.shopData = shopData;
     }
 
@@ -41,7 +48,14 @@ public class PipelineController {
             return new PipelineResult(request, null, null, notFound);
         }
 
-        return new PipelineResult(request, null, null, null);
+        ReasonCheck reasonCheck = reasonAgent.classify(request);
+        EligibilityDecision decision = returnRules.decide(
+                order.get(), reasonCheck.type()
+        );
+
+
+        CustomerReply reply = replyWriterAgent.write(request, decision);
+        return new PipelineResult(request, reasonCheck, decision, reply);
 
     }
 

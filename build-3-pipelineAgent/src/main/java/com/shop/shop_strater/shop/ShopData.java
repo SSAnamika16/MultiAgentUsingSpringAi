@@ -16,10 +16,11 @@ public class ShopData {
     );
 
     private final List<Order> orders = List.of(
-            new Order("0-1001", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1002", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1003", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12)),
-            new Order("0-1004", "C-1", "Wireless headphones", 89809, "Pending", LocalDate.of(2026, 12, 12))
+            new Order("0-1001", "C-1", "Wireless headphones", 89809, "SHIPPED", null),
+            new Order("0-1002", "C-2", "Running Shoes", 89809, "DELIVERED", LocalDate.now().minusDays(10)),
+            new Order("0-1003", "C-3", "Coffee Maker", 89809, "DELIVERED", LocalDate.now().minusDays(45)),
+            new Order("0-1004", "C-4", "Yoga Mat", 89809, "PROCESSING", LocalDate.of(2026, 10, 12)),
+            new Order("0-1005", "C-5", "Laptopn", 9880, "DELIVERED", LocalDate.now().minusDays(5))
     );
 
     private final List<Product> products = List.of(
